@@ -169,3 +169,6 @@ Lua 脚本
 更多资料
 README.zh-CN.md 包含中文说明及 Lua 接口。
 README.md 包含英文说明。
+
+Leila 版构建产物
+Windows 构建完成后，在 GitHub Actions 的 Windows build 工作流中下载 GTAVI-Master-Leila-windows-x64 制品（ZIP 文件名为 GTAVI-Master-Leila-x64.zip）。
