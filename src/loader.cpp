@@ -14,6 +14,7 @@ namespace {
 using process_windows::Target;
 using process_windows::find_targets;
 using process_windows::process_path;
+using process_windows::has_scarlett_game_image;
 
 int error(std::wstring_view message, DWORD code = 0) {
     std::wcerr << message;
@@ -90,6 +91,9 @@ int attach(const Target& target) {
     GetWindowThreadProcessId(target.window, &owner);
     if (owner != target.pid || process_path(process.value) != target.path) {
         return error(L"The selected process or window changed. Run list again.");
+    }
+    if (!has_scarlett_game_image(process.value, target.pid)) {
+        return error(L"The selected process no longer contains the expected Scarlett 1.0.2.1 game image.");
     }
     USHORT process_machine{}, native_machine{};
     if (!IsWow64Process2(process.value, &process_machine, &native_machine) ||
@@ -213,7 +217,7 @@ int wmain(int argc, wchar_t** argv) {
     }
     if (command == L"list" && argc <= 2) {
         const auto targets = find_targets();
-        if (targets.empty()) std::wcout << L"No visible native Windows x64 process windows found.\n";
+        if (targets.empty()) std::wcout << L"No visible Scarlett 1.0.2.1 game window found.\n";
         print_targets(targets);
         return 0;
     }

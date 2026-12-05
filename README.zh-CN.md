@@ -4,19 +4,19 @@
 
 GTA VI 单机修改器项目。
 
-gta6master 是一个独立的 Windows x64 修改器程序。运行 `gta6master.exe`，它会将同目录的 `gta6master.dll` 加载到可见游戏窗口所属的 VIctory runner。菜单由 DLL 内独立的 Win32/D3D11 窗口绘制，不修改 VIctory 源码，也不替换 VIctory 的 F1/F3 面板。
+gta6master Leila 专用适配版是一个独立的 Windows x64 单机修改器。运行 `gta6master.exe` 后，加载器会检查可见窗口所属进程中是否实际加载了 Scarlett 1.0.2.1 游戏映像（校验 PE 时间戳和映像大小），不再依赖 runner 的可执行文件名。随后将同目录的 `gta6master.dll` 加载到真正承载游戏映像的 Leila 进程中，菜单由 DLL 内独立的 Win32/D3D11 窗口绘制。
 
 ## 运行
 
 发行包附带「使用说明.txt」，包含各个按钮的操作步骤、语言切换、更新和常见问题。[使用说明](使用说明.txt)
 
-按平时的方式启动 VIctory 并进入单机剧情，打开 `gta6master.exe`。
+按平时的方式启动 Leila 并进入单机剧情，打开 `gta6master.exe`。
 
-窗口会列出可选进程窗口。选中游戏窗口，点 **注入 DLL**。默认按 **F5** 或 **Insert（Ins）** 打开菜单，可以拖动顶部标题区域移动窗口。菜单 **设置**页可更改两个菜单开关键和标点传送键，**Esc** 关闭菜单。
+窗口只会列出确实加载了 Scarlett 1.0.2.1 游戏映像的可见进程。选中 Leila 游戏窗口，点 **注入 DLL**。默认按 **F2** 或 **F5** 打开菜单，可以拖动顶部标题区域移动窗口。菜单 **设置**页可更改两个菜单开关键和标点传送键，**Esc** 关闭菜单。
 
 有多个游戏窗口时，根据列表标题和 PID 选择正确的实例。加载器每 2.5 秒刷新一次，也可以点 **刷新**。
 
-选中已加载的实例并点 **卸载 DLL**，VIctory 会继续运行。也可以用同目录的命令行版：
+选中已加载的实例并点 **卸载 DLL**，Leila 会继续运行。也可以用同目录的命令行版：
 
 ```powershell
 .\gta6master-cli.exe list
@@ -24,7 +24,7 @@ gta6master 是一个独立的 Windows x64 修改器程序。运行 `gta6master.e
 .\gta6master-cli.exe detach <PID>
 ```
 
-加载器按 runner 可执行文件名识别 VIctory 窗口。新版本的标题即使显示为 `Americas | VIctory` 也能被找到。若使用改名的 runner，加载器会跳过它。
+加载器通过远程读取 PE 头验证 Scarlett 1.0.2.1 的时间戳和映像大小，因此可以识别进程名为 `leila.exe`、实际承载游戏映像的窗口；同名但未加载游戏映像的 Leila 辅助进程不会显示。
 
 ## 界面语言
 
@@ -129,4 +129,4 @@ Compress-Archive -Path build/gta6master-distribution/* -DestinationPath build/gt
 
 Dear ImGui 使用固定版本 `v1.92.6`，MinHook 使用固定版本 `v1.3.4`。下载归档 SHA-256 会在配置时校验。若根目录提供 `imgui-v1.92.6.tar.gz` 和 `minhook-v1.3.4.tar.gz` 则使用本地归档。发行包附带 MIT 项目许可证，以及 Dear ImGui、MinHook 和 Lua 的许可证。 [项目许可证](LICENSE)
 
-CTest 使用独立的 Win32 测试宿主，验证注入、启动日志、菜单初始隐藏、标题拖动命中区域、控件区域、窗口显示与关闭、卸载日志和重新加载。Insert/Esc 需要在真实桌面中游戏获得焦点时验证。实机已验证加载器识别正确 runner、DLL 能进入本机游戏进程，文件日志包含 6818 个 Native handler 与 hook 初始化记录，VIctory 持续响应。
+CTest 使用独立的 Win32 测试宿主，验证注入、启动日志、菜单初始隐藏、标题拖动命中区域、控件区域、窗口显示与关闭、卸载日志和重新加载。F2、F5 和 Esc 仍需在 Leila 游戏窗口获得焦点时实测。此前上游 Victory 实机测试不能证明 Leila 的 Native Hook 兼容性；Leila 版仍需进入剧情模式注入后检查日志和实际功能。

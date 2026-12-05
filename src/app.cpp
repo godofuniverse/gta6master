@@ -278,19 +278,19 @@ private:
     void load_preferences() {
         DWORD value{};
         DWORD size = sizeof(value);
-        if (RegGetValueW(HKEY_CURRENT_USER, L"Software\\gta6master", L"VehicleSpeedUnit",
+        if (RegGetValueW(HKEY_CURRENT_USER, L"Software\\gta6master-leila", L"VehicleSpeedUnit",
                 RRF_RT_REG_DWORD, nullptr, &value, &size) == ERROR_SUCCESS && value <= 1)
             speed_unit_ = static_cast<int>(value);
         value = 0;
         size = sizeof(value);
-        if (RegGetValueW(HKEY_CURRENT_USER, L"Software\\gta6master", L"VehicleSpeedometerOverlay",
+        if (RegGetValueW(HKEY_CURRENT_USER, L"Software\\gta6master-leila", L"VehicleSpeedometerOverlay",
                 RRF_RT_REG_DWORD, nullptr, &value, &size) == ERROR_SUCCESS)
             overlay_enabled_ = value != 0;
 
         const auto load_hotkey = [](const wchar_t* name, UINT fallback) {
             DWORD stored{};
             DWORD stored_size = sizeof(stored);
-            if (RegGetValueW(HKEY_CURRENT_USER, L"Software\\gta6master", name,
+            if (RegGetValueW(HKEY_CURRENT_USER, L"Software\\gta6master-leila", name,
                     RRF_RT_REG_DWORD, nullptr, &stored, &stored_size) != ERROR_SUCCESS)
                 return fallback;
             const auto found = std::find(std::begin(menu_hotkey_options), std::end(menu_hotkey_options), stored);
@@ -313,7 +313,7 @@ private:
 
     void save_preference(const wchar_t* name, DWORD value) {
         HKEY key{};
-        if (RegCreateKeyExW(HKEY_CURRENT_USER, L"Software\\gta6master", 0, nullptr, 0,
+        if (RegCreateKeyExW(HKEY_CURRENT_USER, L"Software\\gta6master-leila", 0, nullptr, 0,
                 KEY_SET_VALUE, nullptr, &key, nullptr) != ERROR_SUCCESS) {
             gta6master_log::write("Could not save preference " + utf8(name) + ".");
             return;
