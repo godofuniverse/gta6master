@@ -50,8 +50,8 @@ constexpr const char* weapon_categories[][2]{
     {"Sports", "运动装备"}, {"Equipment", "装备"},
 };
 constexpr int weapon_explosive_category = 9;
-constexpr UINT menu_hotkey_options[]{VK_INSERT, VK_F5, VK_HOME, VK_F6, VK_F7, VK_F8, VK_F9, VK_F10, VK_END, VK_DELETE};
-constexpr const char* menu_hotkey_names[]{"Insert", "F5", "Home", "F6", "F7", "F8", "F9", "F10", "End", "Delete"};
+constexpr UINT menu_hotkey_options[]{VK_F2, VK_INSERT, VK_F5, VK_HOME, VK_F6, VK_F7, VK_F8, VK_F9, VK_F10, VK_END, VK_DELETE};
+constexpr const char* menu_hotkey_names[]{"F2", "Insert", "F5", "Home", "F6", "F7", "F8", "F9", "F10", "End", "Delete"};
 
 std::string utf8(const std::wstring& text) {
     if (text.empty()) return {};
@@ -296,7 +296,7 @@ private:
             const auto found = std::find(std::begin(menu_hotkey_options), std::end(menu_hotkey_options), stored);
             return found == std::end(menu_hotkey_options) ? fallback : static_cast<UINT>(stored);
         };
-        menu_hotkey_primary_ = load_hotkey(L"MenuHotkeyPrimary", VK_INSERT);
+        menu_hotkey_primary_ = load_hotkey(L"MenuHotkeyPrimary", VK_F2);
         menu_hotkey_secondary_ = load_hotkey(L"MenuHotkeySecondary", VK_F5);
         waypoint_hotkey_ = load_hotkey(L"WaypointHotkey", VK_F6);
         if (menu_hotkey_primary_ == menu_hotkey_secondary_) {
@@ -1158,7 +1158,7 @@ private:
     bool spawn_enter_vehicle_{};
     bool spawn_unlocked_{};
     int speed_unit_{1};
-    UINT menu_hotkey_primary_{VK_INSERT};
+    UINT menu_hotkey_primary_{VK_F2};
     UINT menu_hotkey_secondary_{VK_F5};
     UINT waypoint_hotkey_{VK_F6};
     const WeaponPreset* selected_weapon_{};
