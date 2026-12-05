@@ -98,6 +98,7 @@ endif()
 
 install(TARGETS gta6master_app gta6master_cli gta6master_module RUNTIME DESTINATION .)
 install(FILES README.md README.zh-CN.md 使用说明.txt LICENSE DESTINATION .)
+install(FILES AutoInject-Leila.ps1 AutoInject-Leila.bat DESTINATION .)
 install(FILES analysis/pc-modifier-review.md analysis/pc-config-xrefs.tsv
     analysis/native-analysis-scarlett-1.0.2.1.md
     analysis/menu-feature-comparison.md
