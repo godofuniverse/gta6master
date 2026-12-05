@@ -54,10 +54,10 @@ jobs:
             Get-ChildItem -LiteralPath build/install -File | Where-Object { $_.Name -in $packageFiles }
             Get-Item -LiteralPath build/install/examples
           )
-          Compress-Archive -LiteralPath $inputs.FullName -DestinationPath build/GTAVI-Master-x64.zip -CompressionLevel Optimal
+          Compress-Archive -LiteralPath $inputs.FullName -DestinationPath build/GTAVI-Master-Leila-x64.zip -CompressionLevel Optimal
 
           Add-Type -AssemblyName System.IO.Compression.FileSystem
-          $archive = [IO.Compression.ZipFile]::OpenRead((Join-Path $PWD 'build/GTAVI-Master-x64.zip'))
+          $archive = [IO.Compression.ZipFile]::OpenRead((Join-Path $PWD 'build/GTAVI-Master-Leila-x64.zip'))
           try {
             $entries = @($archive.Entries | ForEach-Object { $_.FullName.Replace('\', '/') })
             if (@(Compare-Object $packageFiles $entries -CaseSensitive).Count -ne 0) {
@@ -70,7 +70,7 @@ jobs:
       - name: Upload package
         uses: actions/upload-artifact@v4
         with:
-          name: GTAVI-Master-windows-x64
-          path: build/GTAVI-Master-x64.zip
+          name: GTAVI-Master-Leila-windows-x64
+          path: build/GTAVI-Master-Leila-x64.zip
           if-no-files-found: error
           retention-days: 14

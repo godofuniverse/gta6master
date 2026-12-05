@@ -2,18 +2,18 @@
 
 English | [简体中文](README.zh-CN.md)
 
-gta6master is an open-source GTA VI single-player trainer for Windows x64. The current Native runtime targets Scarlett `1.0.2.1` under VIctory. The loader attaches the accompanying `gta6master.dll` to the VIctory runner that owns the selected game window. The trainer draws its menu in a separate Win32/D3D11 window alongside VIctory's F1 and F3 panels.
+gta6master Leila Edition is an open-source GTA VI single-player trainer for Windows x64. The Native runtime targets Scarlett `1.0.2.1`. The loader selects a visible x64 window only when its owning process has a loaded PE image with the expected Scarlett timestamp and image size; it does not depend on the runner executable name. The accompanying `gta6master.dll` is loaded into that game-owning Leila process, and the menu is drawn in a separate Win32/D3D11 window.
 
 ## Running the trainer
 
 The archive includes a Chinese quick-start guide covering player controls, language selection, updates, and troubleshooting. [Usage guide](使用说明.txt)
 
-1. Start VIctory and enter Story Mode. Run `gta6master.exe` with `gta6master.dll` in the same folder.
+1. Start Leila and enter Story Mode. Run `gta6master.exe` with `gta6master.dll` in the same folder.
 2. Select the game window and click **Inject DLL**. If you have multiple windows, use the title and PID to select the right one.
-3. Return to the game and press **F5** or **Insert** to open the menu. Drag the title bar to move it. The **Settings** tab lets you rebind the two menu keys and waypoint teleport key. **Esc** closes the menu.
-4. To unload the trainer while VIctory keeps running, select the loaded instance and click **Unload DLL**.
+3. Return to the game and press **F2** or **F5** to open the menu. Drag the title bar to move it. The **Settings** tab lets you rebind the two menu keys and waypoint teleport key. **Esc** closes the menu.
+4. To unload the trainer while Leila keeps running, select the loaded instance and click **Unload DLL**.
 
-The loader refreshes every 2.5 seconds. Click **Refresh** to update the list immediately. The loader identifies VIctory by the runner executable name, so window titles such as `Americas | VIctory` work with the expected executable name.
+The loader refreshes every 2.5 seconds. Click **Refresh** to update the list immediately. Only visible windows whose owning process contains the expected Scarlett 1.0.2.1 image are listed. This allows Leila's `leila.exe` host to be selected even when several Leila helper processes are running.
 
 The CLI provides the same operations.
 
@@ -133,4 +133,4 @@ Compress-Archive -Path build/gta6master-distribution/* -DestinationPath build/gt
 
 The ZIP contains the MIT project license and the licenses for Dear ImGui v1.92.6, MinHook v1.3.4, and Lua 5.4.8. [Project license](LICENSE)
 
-CTest uses a standalone Win32 host to exercise loading, startup logging, menu visibility, title-bar dragging, control hit testing, unloading, reloading, and the Lua memory API. Test **Insert** and **Esc** with the actual game window focused. In-game testing confirmed that the loader found the correct runner, the DLL loaded, the log recorded 6,818 Native handlers and hook initialization, and VIctory remained responsive.
+CTest uses a standalone Win32 host to exercise loading, startup logging, menu visibility, title-bar dragging, control hit testing, unloading, reloading, and the Lua memory API. Test **F2**, **F5**, and **Esc** with the actual Leila game window focused. The earlier upstream in-game validation was performed with VIctory; it does not establish Leila Native-hook compatibility. The Leila build must still be checked in Story Mode and its log reviewed after injection.
